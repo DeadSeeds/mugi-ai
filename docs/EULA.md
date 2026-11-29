@@ -1,8 +1,8 @@
 # Mugi End User License Agreement (EULA)
 
-**Version 0.9.3 — Public Preview (June 2026)**
+**Version 0.20.0 — Public Preview (November 2026)**
 
-**Last updated:** June 2026
+**Last updated:** November 2026
 
 By installing or using Mugi (the “Software”), you agree to this End User License Agreement.
 
