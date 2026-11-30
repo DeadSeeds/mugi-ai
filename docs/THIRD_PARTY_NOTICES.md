@@ -1,6 +1,6 @@
 # Mugi — Third-Party and Open Source Notices
 
-**Last updated:** October 2026
+**Last updated:** November 2026
 
 Mugi (the proprietary macOS application and its bundled local backend) includes
 or may download **third-party and open source software** ("Third-Party
@@ -11,8 +11,8 @@ The Mugi application itself (original SwiftUI UI, orchestration, and
 proprietary backend logic) is **not** open source and is governed by the
 [End User License Agreement](EULA.md).
 
-Full license texts for common licenses (MIT, Apache 2.0, BSD 3-Clause) are in
-**OPEN_SOURCE_LICENSES.txt** in this bundle.
+Full license texts for common permissive licenses (MIT, Apache 2.0, BSD
+2-Clause, BSD 3-Clause) are in **OPEN_SOURCE_LICENSES.txt** in this bundle.
 
 ---
 
@@ -25,6 +25,10 @@ Full license texts for common licenses (MIT, Apache 2.0, BSD 3-Clause) are in
 | [Phonon 31M English weights](https://huggingface.co/gradium/phonon-31m-en) | Core ML speech model, downloaded on first use into `~/.mugi/models/phonon-31m-en` (not bundled in the app) | Apache 2.0 | Gradium |
 | [Smart Turn v3.2 (CoreML)](https://huggingface.co/aufklarer/Smart-Turn-v3.2-CoreML) | On-device end-of-turn detection for hands-free voice (bundled as `smart_turn.mlmodelc`) | BSD 2-Clause | Copyright (c) 2024-2025, Daily; weights from [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn) |
 | [Omarchy Agent Activity](https://github.com/angusforbes/omarchy-agent-activity-visualization) | Ported collector and dashboard behind the Agent Activity surface in the Activity pane | MIT | Copyright (c) 2026 Angus Forbes |
+| [Apple Containerization](https://github.com/apple/containerization) | Lightweight Linux VM runtime linked into `Contents/Helpers/MugiSandboxHelper` | Apache 2.0 | Apple Inc. |
+| [Swift Server / Apple Swift packages](https://github.com/apple/swift-nio) | Transitive SwiftPM dependencies of `MugiSandboxHelper` (`swift-nio`, `grpc-swift-2`, `swift-protobuf`, `swift-crypto`, `swift-collections`, `swift-log`, `async-http-client`, `swift-service-lifecycle`, etc.) | Apache 2.0 | Apple Inc. / Swift Server / gRPC contributors |
+| [Zstandard (`zstd`)](https://github.com/facebook/zstd) | Compression library linked transitively into `MugiSandboxHelper` | BSD 3-Clause OR GPL-2.0 | Meta Platforms, Inc. |
+| [python-build-standalone](https://github.com/astral-sh/python-build-standalone) | Standalone CPython runtime bundled as `PythonStandalone.zip` (and downloaded on demand for isolated Python 3.12 venvs) | PSF License Agreement (Python); MPL-2.0 / MIT (build scripts) | Python Software Foundation / Astral |
 
 ### Smart Turn v3.2 — BSD 2-Clause
 
@@ -142,68 +146,100 @@ bootstrapped into a local virtual environment. Direct dependencies are listed in
 | [FastAPI](https://github.com/tiangolo/fastapi) | HTTP API server | MIT |
 | [Uvicorn](https://github.com/encode/uvicorn) | ASGI server | BSD 3-Clause |
 | [Starlette](https://github.com/encode/starlette) | Web toolkit | BSD 3-Clause |
+| [websockets](https://github.com/python-websockets/websockets) | WebSocket transport | BSD 3-Clause |
+| [python-multipart](https://github.com/Kludex/python-multipart) | Multipart form parsing | Apache 2.0 |
 | [Pydantic](https://github.com/pydantic/pydantic) | Data validation | MIT |
 | [OpenAI Python SDK](https://github.com/openai/openai-python) | LLM client | Apache 2.0 |
 | [LangChain Core](https://github.com/langchain-ai/langchain) | Agent tooling | MIT |
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Model Context Protocol | MIT |
-| [cryptography](https://github.com/pyca/cryptography) | Encryption | Apache 2.0 / BSD |
+| [cryptography](https://github.com/pyca/cryptography) | Encryption | Apache 2.0 OR BSD 3-Clause |
+| [keyring](https://github.com/jaraco/keyring) | Keychain integration | MIT |
+| [sqlcipher3](https://github.com/coleifer/sqlcipher3) / [SQLCipher](https://github.com/sqlcipher/sqlcipher) | Encrypted SQLite containers and search indexes | zlib/libpng (wrapper); BSD 3-Clause (SQLCipher) |
+| [sqlite-vec](https://github.com/asg017/sqlite-vec) | Vector search extension | MIT OR Apache 2.0 |
 | [discord.py](https://github.com/Rapptz/discord.py) | Optional messaging bridge | MIT |
 | [httpx](https://github.com/encode/httpx) / [requests](https://github.com/psf/requests) | HTTP clients | BSD 3-Clause / Apache 2.0 |
 | [NumPy](https://github.com/numpy/numpy) | Numerics | BSD 3-Clause |
 | [pandas](https://github.com/pandas-dev/pandas) | Data frames | BSD 3-Clause |
-| [matplotlib](https://github.com/matplotlib/matplotlib) | Charts | BSD-style |
-| [OpenCV (opencv-python)](https://github.com/opencv/opencv-python) | Image processing | Apache 2.0 |
-| [Pillow](https://github.com/python-pillow/Pillow) | Images | HPND (permissive) |
+| [matplotlib](https://github.com/matplotlib/matplotlib) / [seaborn](https://github.com/mwaskom/seaborn) | Charts | BSD-style / BSD 3-Clause |
+| [OpenCV (`opencv-python`)](https://github.com/opencv/opencv-python) | Image processing | Apache 2.0 |
+| [Pillow](https://github.com/python-pillow/Pillow) | Images | MIT-CMU |
 | [pypdf](https://github.com/py-pdf/pypdf) | PDF parsing | BSD 3-Clause |
-| [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) | HTML parsing | MIT |
+| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | PDF rendering and editing | AGPL 3.0 / commercial |
+| [pdf2image](https://github.com/Belval/pdf2image) / [pytesseract](https://github.com/madmaze/pytesseract) | PDF-to-image conversion and OCR wrapper | MIT / Apache 2.0 |
+| [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) / [readability-lxml](https://github.com/buriy/python-readability) | HTML and article extraction | MIT / Apache 2.0 |
+| [Python-Markdown](https://github.com/Python-Markdown/markdown) | Markdown rendering | BSD 3-Clause |
+| [python-docx](https://github.com/python-openxml/python-docx) / [openpyxl](https://openpyxl.readthedocs.io/) / [python-pptx](https://github.com/scanny/python-pptx) | Office document read/export | MIT |
+| [firecrawl-anydoc](https://pypi.org/project/firecrawl-anydoc/) / [xlrd](https://github.com/python-excel/xlrd) / [odfpy](https://github.com/eea/odfpy) / [ebooklib](https://github.com/aerkalov/ebooklib) / [striprtf](https://github.com/joshy/striprtf) | Document parsers | MIT / BSD / Apache 2.0 / AGPL 3.0 / BSD 3-Clause |
 | [psutil](https://github.com/giampaolo/psutil) | System metrics | BSD 3-Clause |
+| [croniter](https://github.com/kiorky/croniter) / [watchdog](https://github.com/gorakhargosh/watchdog) | Scheduling and filesystem watching | MIT / Apache 2.0 |
 | [zeroconf](https://github.com/python-zeroconf/python-zeroconf) | LAN discovery (mesh) | LGPL 2.1+ |
-| [sqlite-vec](https://github.com/asg017/sqlite-vec) | Vector search extension | MIT / Apache 2.0 |
-| [dulwich](https://www.dulwich.io/) | Pure-Python Git | Apache 2.0 |
-| [pytest](https://github.com/pytest-dev/pytest) | Testing (dev/CI; may be present in venv) | MIT |
+| [dulwich](https://www.dulwich.io/) | Pure-Python Git | Apache 2.0 OR GPL 2.0+ |
+| [tomli-w](https://github.com/hukkin/tomli-w) | TOML config writer | MIT |
 
 Additional transitive dependencies are installed by `pip` when the backend
 venv is created. Most use MIT, Apache 2.0, or BSD-style licenses.
 
-**Python runtime:** Mugi expects a compatible Python 3 interpreter on the
-system or in the managed venv. Python is licensed under the [PSF License
-Agreement](https://docs.python.org/3/license.html).
+**Python runtime:** Mugi bundles a standalone Python 3 runtime (via
+`python-build-standalone`) and installs the backend into `~/.mugi/venv`. Python
+is licensed under the [PSF License Agreement](https://docs.python.org/3/license.html).
 
 ---
 
-## 3. MLX inference stack (optional; installed on demand)
+## 3. Local MLX inference & speech stack
 
-When you enable local models, Mugi installs the **mlx-serve** binary under
-`~/.mugi/mlx-serve/` (not a pip venv). Speech-to-text may still use
-`~/.mugi/mlx-audio-venv` / `whisper-venv`.
+Mugi supports two on-device MLX chat/media engines — **mlx-serve** (default
+native binary under `~/.mugi/mlx-serve/`) and **oMLX** (optional peer engine in
+`~/.mugi/omlx-venv`) — plus the on-device **mlx-audio** speech stack in
+`~/.mugi/mlx-audio-venv` (and optional `mlx-whisper` file transcription in
+`~/.mugi/whisper-venv`).
 
-| Component | Use | License | Copyright |
-|-----------|-----|---------|-----------|
-| [mlx-serve](https://github.com/ddalcu/mlx-serve) | Local OpenAI-compatible engine | MIT | David Dalcu |
-| [MLX](https://github.com/ml-explore/mlx) | Apple Silicon ML framework (used by mlx-serve) | MIT | Apple Inc. |
+| Component | Use | License | Copyright / source |
+|-----------|-----|---------|-------------------|
+| [mlx-serve](https://github.com/ddalcu/mlx-serve) | Default native local OpenAI-compatible inference engine (`~/.mugi/mlx-serve/`) | MIT | David Dalcu |
+| [oMLX](https://github.com/jundot/omlx) | Optional second local OpenAI-compatible MLX engine (`~/.mugi/omlx-venv`) | Apache 2.0 | jundot / oMLX contributors |
+| [MLX](https://github.com/ml-explore/mlx) | Apple Silicon ML framework used by mlx-serve, oMLX, mlx-audio, and mlx-whisper | MIT | Apple Inc. |
+| [mlx-audio](https://github.com/Blaizzy/mlx-audio) | On-device MLX speech stack (`~/.mugi/mlx-audio-venv`), with [misaki](https://github.com/hexgrad/misaki) (Apache 2.0) and [SentencePiece](https://github.com/google/sentencepiece) (Apache 2.0) | MIT | Prince Canuma / mlx-audio contributors |
+| [Kokoro-82M](https://huggingface.co/mlx-community/Kokoro-82M-bf16) | On-device neural TTS weights for `mlx-audio` (`~/.mugi/models/mlx-audio/kokoro-82m`) | Apache 2.0 | hexgrad |
+| [Whisper](https://huggingface.co/mlx-community/whisper-base-asr-fp16) | On-device speech-recognition weights (`whisper-base-asr-fp16` in `mlx-audio`; `whisper-large-v3-turbo-q4` in `mlx-whisper`) | MIT | OpenAI |
 
-**Model weights** (e.g. from Hugging Face `mlx-community`) are separate
-downloads with their own licenses (often MIT or Apache 2.0 per model card).
-You are responsible for complying with each model's license when you download
-it. Media-generation weights are the exception to "often permissive": video
-models such as LTX-2.5 ship under a community license that adds attribution,
-machine-generated-content disclosure and transparency obligations, and a
-revenue threshold above which a paid license is required. Read the model card
-and license before using those weights commercially.
+**Model weights** (e.g. from Hugging Face `mlx-community`, `mflux-community`,
+and model publishers) are separate downloads with their own licenses (often MIT
+or Apache 2.0 per model card). You are responsible for complying with each
+model's license when you download it. Media-generation weights are a notable
+exception to "often permissive": image and video models such as FLUX.2,
+Qwen-Image, Krea, and LTX-2.5 carry model-specific or community licenses — for
+example, LTX-2.5 adds attribution, machine-generated-content disclosure and
+transparency obligations, and a revenue threshold above which a paid license is
+required. Read the model card and license before using downloaded weights
+commercially.
 
 ---
 
-## 4. Other optional components (installed only when you choose)
+## 4. Local services, sandbox & optional components
+
+These components are downloaded or provisioned on first use or when you enable
+the corresponding feature.
+
+### Linux Scratch Computer (Sandbox)
 
 | Component | Location | Use | License |
 |-----------|----------|-----|---------|
-| [Chatterbox TTS](https://github.com/resemble-ai/chatterbox) | `~/.mugi/chatterbox-venv` | Reference-audio voice cloning | MIT |
-| [mlx_whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) / [mlx-whisper](https://pypi.org/project/mlx-whisper/) | `~/.mugi/whisper-venv` | Optional Chat file transcription (Settings → Advanced → Install) | MIT |
-| Whisper weights (e.g. `mlx-community/whisper-tiny`) | `~/.mugi/models/mlx-whisper/` | On-device speech model for file transcription | Model card (often MIT / Apache 2.0) |
-| [Hyperframes](https://github.com/heygen-com/hyperframes) | `~/.mugi/hyperframes` | HTML-to-video rendering | Apache 2.0 |
-| Node.js | `~/.mugi/hyperframes/` (via installer) | Hyperframes runtime | MIT |
-| Chromium | `~/.mugi/hyperframes/` (via installer) | Headless browser for Hyperframes | BSD-style |
-| FFmpeg / FFprobe | `~/.mugi/hyperframes/` (via installer) | Media encoding | LGPL 2.1+ / GPL (build-dependent) |
+| [Kata Containers guest kernel (`vmlinux`)](https://github.com/kata-containers/kata-containers) | `~/.mugi/sandbox/base/kernel/vmlinux` | Linux arm64 guest kernel for sandbox VMs | GPL-2.0 (Linux kernel); Apache 2.0 (Kata Containers) |
+| [Apple Containerization `vminit`](https://github.com/apple/containerization) | `~/.mugi/sandbox/` | Guest initfs (`ghcr.io/apple/containerization/vminit`) | Apache 2.0 |
+| [Alpine Linux](https://alpinelinux.org/) | `~/.mugi/sandbox/` | Base Linux container image (`ghcr.io/linuxcontainers/alpine:3.20`) | MIT / package-specific open source licenses |
+
+### Search, OCR, browser automation & optional installs
+
+| Component | Location | Use | License |
+|-----------|----------|-----|---------|
+| [SearXNG](https://github.com/searxng/searxng) + [Waitress](https://github.com/Pylons/waitress) | `~/.mugi/cli-venvs/searxng` | Local privacy-preserving metasearch engine (installed from bundled wheelhouse) | AGPL 3.0+ / ZPL 2.1 |
+| [Kraken OCR](https://kraken.re/) | `~/.mugi/kraken-venv` | Optional historical / scholarly document OCR | Apache 2.0 |
+| [Playwright](https://github.com/microsoft/playwright-python) + Chromium | `~/.mugi/playwright-venv` / `~/.mugi/ms-playwright` | Optional full-page screenshots and opt-in web automation | Apache 2.0 / BSD-style |
+| [mlx_whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) / [mlx-whisper](https://pypi.org/project/mlx-whisper/) | `~/.mugi/whisper-venv` | Optional chat audio-file transcription (Settings → Advanced → Install; uses `mlx-community/whisper-large-v3-turbo-q4` in `~/.mugi/models/mlx-whisper/`) | MIT |
+| [Hyperframes](https://github.com/heygen-com/hyperframes) | `~/.mugi/hyperframes` | Optional HTML-to-video rendering | Apache 2.0 |
+| Node.js, Chromium, FFmpeg / FFprobe | `~/.mugi/hyperframes/` (via Hyperframes installer) | Hyperframes runtime, headless browser, and media encoding | MIT / BSD-style / LGPL 2.1+ or GPL (build-dependent) |
+| [Homebrew](https://github.com/Homebrew/brew) | `~/.mugi/homebrew` | Isolated per-app package manager provisioned on demand for optional CLI tools | BSD 2-Clause |
+| [DSPy (`dspy-ai`)](https://github.com/stanfordnlp/dspy) | `~/.mugi/venv` (on demand) | Optional skill and prompt optimization | MIT |
 
 Hyperframes installation may download additional npm packages; see the
 Hyperframes repository for its dependency tree.
@@ -212,9 +248,9 @@ Hyperframes repository for its dependency tree.
 
 ## 5. External services (not bundled; user-configured)
 
-If you enable **external LLM backends**, **LM Studio**, **cloud APIs**, or
-similar, those services and their client libraries are subject to their own
-terms. Mugi does not bundle their server software.
+If you enable **Exo** clusters, **LM Studio**, **external LLM backends**,
+**cloud APIs**, or similar, those services and their client libraries are
+subject to their own terms. Mugi does not bundle their server software.
 
 ---
 
