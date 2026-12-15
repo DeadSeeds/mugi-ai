@@ -55,7 +55,7 @@ Here is a sample of what the agent can actually invoke (many more are discoverab
 | **System & Mac** | Shell commands (explicit opt-in); run Python snippets; calendar and reminders; weather; **Dashboard panel** (**⇧⌘D**); email draft listing; scheduled tasks and short timers; macOS Spotlight search; host diagnostics |
 | **Voice & media** | Voice input, TTS, Full Duplex voice (beta); optional CLI tier for **ffmpeg** / Homebrew-backed media tools when enabled |
 | **Mesh (optional)** | Contact peer agents on your LAN, share files, durable audit trail of peer traffic |
-| **Extensibility** | Bundled **skills**, **plugins**, and **MCP** servers add more tools without rebuilding the app |
+| **Extensibility** | Bundled & declarative **Workflow Skills** (`/skill`, `/plan --skill <name>`), in-app `SKILL.md` & plugin studio, **Import from Harness**, **Connected Tools (MCP)** with native OAuth 2.1 + Keychain storage + SHA-256 schema pinning, and an **Evolvable Personal Harness** (standing rules, routines, reasoning modes, portable packs) |
 
 **Grounding:** in Advisor mode, Mugi can **verify checkable claims in the background** (local search first) instead of stating guesses as fact.
 

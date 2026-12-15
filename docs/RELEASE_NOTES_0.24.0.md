@@ -46,7 +46,8 @@ supported · macOS 26.2 or later.
 ### Runtime & chat reliability
 
 - **Updated local stack** — bundled standalone Python `3.12.16` and `mlx-serve`
-  `26.12.2`.
+  `26.12.4` (fixing Qwen 4 KV-cache corruption on long cached-prefix prompts on
+  M5 Macs and expanding concurrent request / saved prefix capacity up to 64).
 - **Chat & composer polish** — automatic recovery from blank TextKit 1 composer
   layouts, docked composer on system-event and active-run threads, trailing
   emoji sign-off handling, per-turn read-campaign caps, unacked confirmation
