@@ -1,6 +1,6 @@
 # Mugi — Third-Party and Open Source Notices
 
-**Last updated:** November 2026
+**Last updated:** December 2026
 
 Mugi (the proprietary macOS application and its bundled local backend) includes
 or may download **third-party and open source software** ("Third-Party
@@ -25,6 +25,7 @@ Full license texts for common permissive licenses (MIT, Apache 2.0, BSD
 | [Phonon 31M English weights](https://huggingface.co/gradium/phonon-31m-en) | Core ML speech model, downloaded on first use into `~/.mugi/models/phonon-31m-en` (not bundled in the app) | Apache 2.0 | Gradium |
 | [Smart Turn v3.2 (CoreML)](https://huggingface.co/aufklarer/Smart-Turn-v3.2-CoreML) | On-device end-of-turn detection for hands-free voice (bundled as `smart_turn.mlmodelc`) | BSD 2-Clause | Copyright (c) 2024-2025, Daily; weights from [pipecat-ai/smart-turn](https://github.com/pipecat-ai/smart-turn) |
 | [Omarchy Agent Activity](https://github.com/angusforbes/omarchy-agent-activity-visualization) | Ported collector and dashboard behind the Agent Activity surface in the Activity pane | MIT | Copyright (c) 2026 Angus Forbes |
+| [KNOCKKNOCK (SPECTRE//STEGO)](https://github.com/varien199x/KNOCKKNOCK) | Bundled steganography plugin (`templates/bundled_plugins/knockknock/`) implementing the VG v3 / M7 Deepwater JPEG-robust DCT protocol and forensics | MIT | Copyright (c) 2026 varien199x |
 | [Apple Containerization](https://github.com/apple/containerization) | Lightweight Linux VM runtime linked into `Contents/Helpers/MugiSandboxHelper` | Apache 2.0 | Apple Inc. |
 | [Swift Server / Apple Swift packages](https://github.com/apple/swift-nio) | Transitive SwiftPM dependencies of `MugiSandboxHelper` (`swift-nio`, `grpc-swift-2`, `swift-protobuf`, `swift-crypto`, `swift-collections`, `swift-log`, `async-http-client`, `swift-service-lifecycle`, etc.) | Apache 2.0 | Apple Inc. / Swift Server / gRPC contributors |
 | [Zstandard (`zstd`)](https://github.com/facebook/zstd) | Compression library linked transitively into `MugiSandboxHelper` | BSD 3-Clause OR GPL-2.0 | Meta Platforms, Inc. |
@@ -113,6 +114,38 @@ sends nothing anywhere.
 MIT License
 
 Copyright (c) 2026 Angus Forbes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### KNOCKKNOCK (SPECTRE//STEGO) — MIT
+
+The bundled **KNOCKKNOCK** steganography plugin
+(`templates/bundled_plugins/knockknock/`) implements the normative VG v3 / M7
+Deepwater JPEG-robust DCT steganography protocol and derives its Python decoder
+structure from [KNOCKKNOCK](https://github.com/varien199x/KNOCKKNOCK)
+(`scripts/independent_v3_decoder.py` and `docs/protocol-v3.md`).
+
+```text
+MIT License
+
+Copyright (c) 2026 varien199x
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
