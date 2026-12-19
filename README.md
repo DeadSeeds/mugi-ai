@@ -102,7 +102,7 @@ Capture thoughts, voice memos, research snippets, and project notes in-app, orga
 Feed it folders, documents, codebases, or research collections and it compiles a durable, queryable expert knowledge base — with synthesis, sources, entities, contradictions, and a graph. Hybrid search and "Ask the corpus" with citations, all on your machine.
 
 ### Bring your own model
-A three-way engine selector: **MLX** (default, fully managed local inference), **Exo** (connect to your own local cluster), or **External API** (LM Studio, Ollama, vLLM, or any OpenAI-compatible endpoint).
+A three-way engine selector: **MLX** (default, fully managed local inference), **Exo** (connect to your own local cluster), or **External API** (LM Studio, Ollama, vLLM, or any OpenAI-compatible endpoint). First-run recommends a model sized for your Mac’s unified memory; larger optional MLX packs (Mistral 5 Nano, DeepSeek V4.1 Flash) appear in Settings when you want them.
 
 ### Global Dashboard — your Mac at a glance
 Press **⇧⌥D** from anywhere (or **View → Dashboard**) for a floating panel: live CPU/GPU/RAM/disk/network vitals, calendar and reminders, weather, markets, RSS news, and a dedicated agent chat with quick actions — all local, no cloud widgets.
