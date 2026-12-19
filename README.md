@@ -51,11 +51,11 @@ Here is a sample of what the agent can actually invoke (many more are discoverab
 | **Documents & OCR** | Extract text from PDFs; split and merge PDFs; OCR scanned PDFs and images (vision + Tesseract + Kraken paths for harder layouts) |
 | **Research** | Deep multi-source web research, scratch notes, and structured reports — **Research mode** spins a durable Kanban worker so long investigations don’t block chat |
 | **Memory & knowledge** | Persistent memory search; digest folders into a **Knowledge Base** with synthesis, sources, and a graph; query corpora with citations; **Vault** notes with a live knowledge graph |
-| **Work execution** | In-thread **task plans** (`/plan`) with adaptive multi-wave execution, app-verified artifact receipts, optional **clean-room verification** (`/verify`, `⌥⌘V`), and modular **Workflow Skills** (`/plan --skill <name>`, including `deep-audit` and `adopt-repo-workflow`); durable **Kanban** batches with cross-profile workers, **named jobs** you hire in chat, and subagents; optional **Council mode** (researcher / verifier / contrarian pipeline); **Results** workspace for HTML, markdown, and report deliverables |
-| **System & Mac** | Shell commands (explicit opt-in); run Python snippets; calendar and reminders; weather; **Dashboard panel** (**⇧⌘D**); email draft listing; scheduled tasks and short timers; macOS Spotlight search; host diagnostics |
+| **Work execution** | In-thread **task plans** (`/plan`) with adaptive multi-wave execution, app-verified artifact receipts, optional **clean-room verification** (`/verify`, `⌥⌘V`), and modular **Workflow Skills** (`/plan --skill <name>`, including `deep-audit` and `adopt-repo-workflow`); walk-away **Goals** (`/goal`) handed to **Chief of Staff** in **Agents**; durable **Kanban** batches with cross-profile workers, **named jobs** you hire in chat, and subagents; optional **Council mode** (researcher / verifier / contrarian pipeline); **Results** workspace for HTML, markdown, and report deliverables |
+| **System & Mac** | Shell commands (explicit opt-in); run Python snippets; calendar and reminders; weather; **Dashboard panel** (**⇧⌥D**); email draft listing; scheduled tasks and short timers; macOS Spotlight search; host diagnostics |
 | **Voice & media** | Voice input, TTS, Full Duplex voice (beta); optional CLI tier for **ffmpeg** / Homebrew-backed media tools when enabled |
 | **Mesh (optional)** | Contact peer agents on your LAN, share files, durable audit trail of peer traffic |
-| **Extensibility** | Bundled & declarative **Workflow Skills** (`/skill`, `/plan --skill <name>`), in-app `SKILL.md` & plugin studio, **Import from Harness**, **Connected Tools (MCP)** with native OAuth 2.1 + Keychain storage + SHA-256 schema pinning, and an **Evolvable Personal Harness** (standing rules, routines, reasoning modes, portable packs) |
+| **Extensibility** | Bundled & declarative **Workflow Skills** (`/skill`, `/plan --skill <name>`), in-app `SKILL.md` & plugin studio, **Import from Harness**, plugin source updates and isolated dependencies, native secret sheets, **Connected Tools (MCP)** with native OAuth 2.1 + Keychain storage + SHA-256 schema pinning + `npx` update checks, and an **Evolvable Personal Harness** (standing rules, routines, reasoning modes, portable packs) |
 
 **Grounding:** in Advisor mode, Mugi can **verify checkable claims in the background** (local search first) instead of stating guesses as fact.
 
@@ -105,9 +105,11 @@ Feed it folders, documents, codebases, or research collections and it compiles a
 A three-way engine selector: **MLX** (default, fully managed local inference), **Exo** (connect to your own local cluster), or **External API** (LM Studio, Ollama, vLLM, or any OpenAI-compatible endpoint).
 
 ### Global Dashboard — your Mac at a glance
-Press **⇧⌘D** from anywhere (or **View → Dashboard**) for a floating panel: live CPU/GPU/RAM/disk/network vitals, calendar and reminders, weather, markets, RSS news, and a dedicated agent chat with quick actions — all local, no cloud widgets.
+Press **⇧⌥D** from anywhere (or **View → Dashboard**) for a floating panel: live CPU/GPU/RAM/disk/network vitals, calendar and reminders, weather, markets, RSS news, and a dedicated agent chat with quick actions — all local, no cloud widgets.
 
 ### And more
+- **Agents & Goals** — walk-away `/goal` work handed to Chief of Staff, visible in the Agents rail while it runs
+- **Today weather** — hourly temperature curve and precipitation on the daily brief
 - **Results workspace** — durable HTML pages, markdown reports, and chart/image deliverables tied to a conversation, versioned on disk
 - **Grounding / verify-before-assert** — Mugi can fact-check its own checkable claims in the background instead of stating guesses as truth
 - **Voice** — voice input, text-to-speech, and a Full Duplex voice mode (beta)
