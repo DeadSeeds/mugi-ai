@@ -9,6 +9,7 @@
 
 ![Platform: macOS 26.2+](https://img.shields.io/badge/macOS-26.2%2B-black)
 ![Apple Silicon required](https://img.shields.io/badge/Apple%20Silicon-required-black)
+![Linux: early GTK4 port](https://img.shields.io/badge/Linux-early%20GTK4%20port-6b7280)
 ![Status: Public Preview](https://img.shields.io/badge/status-public%20preview-22d3ee)
 ![Local-first](https://img.shields.io/badge/local--first-no%20cloud-emerald)
 
@@ -135,6 +136,27 @@ Press **⇧⌥D** from anywhere (or **View → Dashboard**) for a floating panel
 4. Updates arrive automatically via **Sparkle** — or use **Mugi → Check for Updates…**.
 
 > No build-from-source step: Mugi ships as a signed, notarized macOS app.
+
+### Linux (GTK4)
+
+An early Linux port ships in this repository as a native GTK4 client over the
+same local Python core — no Apple Silicon Mac required. It targets Wayland
+desktops (developed on Omarchy/Arch) with Python 3, GTK4, PyGObject, libsecret
+and the Secret Service typelib; optional WebKitGTK 6.0 renders HTML results
+inline. The first launch bootstraps the Python backend into `~/.mugi/venv`.
+
+```bash
+# Build the Arch package from the checkout (packaging/aur/PKGBUILD)
+cd packaging/aur && makepkg -si
+
+# Or stage/install the tree directly
+python3 apps/linux/packaging/install_layout.py --prefix /usr --quiet
+```
+
+The installed launcher is `mugi`; it registers `mugi://` and `mugi-app://`
+links, the `org.mugi.Mugi` desktop entry and icon, and a polkit action for
+owner-authenticated Full trust. See [Linux install and build notes](docs/linux-install.md)
+for dependencies, staging into a custom prefix, and verification commands.
 
 ---
 
